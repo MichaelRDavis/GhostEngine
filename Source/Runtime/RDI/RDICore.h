@@ -8,5 +8,5 @@
 #define RDI_API GHOST_DLLIMPORT
 #endif
 
-#include "RenderCore/RenderViewport.h"
+#include "RenderCore/RenderTypes.h"
 #include "RenderCore/IRDI.h"

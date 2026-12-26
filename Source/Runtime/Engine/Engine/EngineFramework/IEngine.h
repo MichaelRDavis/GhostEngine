@@ -2,6 +2,8 @@
 
 #include "Engine.h"
 
+class CWorld;
+
 class ENGINE_API IEngine
 {
 public:
@@ -14,4 +16,6 @@ public:
 
 protected:
 	IRDI* mRenderer;
+
+	CWorld* mWorld;
 };

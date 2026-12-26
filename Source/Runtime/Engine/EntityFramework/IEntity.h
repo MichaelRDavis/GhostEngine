@@ -10,6 +10,8 @@ public:
 	IEntity();
 	virtual ~IEntity();
 
+
+
 	GHOST_FORCEINLINE U64 GetEntityID() const { return mEntityID; }
 
 protected:

@@ -15,6 +15,8 @@
 #include "Platform/AppFramework/Interface/IWindow.h"
 #include "Platform/PlatformOS/Interface/IPLatform.h"
 #include "Platform/Time/Interface/ITime.h"
+#include "Platform/Networking/Interface/ISocket.h"
+#include "Platform/Networking/Interface/INetwork.h"
 #include "Core/Logging/Log.h"
 #include "Core/Math/Math.h"
 #include "Core/Math/Vector2.h"
