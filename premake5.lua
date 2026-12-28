@@ -49,7 +49,8 @@ project "Sandbox"
     includedirs
     {
         "Source/Runtime/Sandbox",
-        "Source/Runtime/Core"
+        "Source/Runtime/Core",
+        "Source/ThirdParty/SDL3-3.4.22/include"
     }
 
     libdirs
@@ -83,10 +84,17 @@ project "Core"
 
     includedirs
     {
-        "Source/Runtime/Core"
+        "Source/Runtime/Core",
+        "Source/ThirdParty/SDL3-3.4.22/include"
     }
 
     libdirs
     {
-        "Binaries"
+        "Binaries",
+        "Source/ThirdParty/SDL3-3.4.22/lib/x64"
+    }
+
+    links
+    {
+         "SDL3"
     }
