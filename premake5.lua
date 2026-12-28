@@ -34,7 +34,7 @@ workspace "GhostEngine"
 
 project "Sandbox"
     location "Source/Runtime/Sandbox"
-    kind "WindowedApp"
+    kind "ConsoleApp"
     language "C++"
     cppdialect "C++11"
     targetdir "Binaries"
