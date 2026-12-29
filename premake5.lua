@@ -36,7 +36,7 @@ project "Sandbox"
     location "Source/Runtime/Sandbox"
     kind "ConsoleApp"
     language "C++"
-    cppdialect "C++11"
+    cppdialect "C++20"
     targetdir "Binaries"
     objdir "Intermediates"
 
@@ -50,7 +50,8 @@ project "Sandbox"
     {
         "Source/Runtime/Sandbox",
         "Source/Runtime/Core",
-        "Source/ThirdParty/SDL3-3.4.22/include"
+        "Source/ThirdParty/SDL3-3.4.22/include",
+        "C:/VulkanSDK/1.4.357.0/Include"
     }
 
     libdirs
@@ -67,7 +68,7 @@ project "Core"
     location "Source/Runtime/Core"
     kind "SharedLib"
     language "C++"
-    cppdialect "C++11"
+    cppdialect "C++20"
     targetdir "Binaries"
     objdir "Intermediates"
 
@@ -85,16 +86,19 @@ project "Core"
     includedirs
     {
         "Source/Runtime/Core",
-        "Source/ThirdParty/SDL3-3.4.22/include"
+        "Source/ThirdParty/SDL3-3.4.22/include",
+        "C:/VulkanSDK/1.4.357.0/Include"
     }
 
     libdirs
     {
         "Binaries",
-        "Source/ThirdParty/SDL3-3.4.22/lib/x64"
+        "Source/ThirdParty/SDL3-3.4.22/lib/x64",
+        "C:/VulkanSDK/1.4.357.0/Lib"
     }
 
     links
     {
-         "SDL3"
+         "SDL3",
+         "volk"
     }
