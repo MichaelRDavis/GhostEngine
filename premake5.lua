@@ -8,10 +8,14 @@ workspace "GhostEngine"
 
     platforms
     { 
-        "x64"
+        "x64",
     }
 
     startproject "Sandbox"
+
+    filter { "platforms:x64" }
+        system "windows"
+        architecture "x86_64"
 
     filter { "configurations:Debug" }
         symbols "On"
@@ -24,34 +28,31 @@ workspace "GhostEngine"
         optimize "On"
         defines "GE_BUILD_SHIPPING"
 
-    filter { "platforms:x64" }
-        system "Windows"
-        architecture "x86_64"
-
     group "Engine"
         project "Core"
+    group "Editor"
         project "Sandbox"
 
 project "Sandbox"
-    location "Source/Runtime/Sandbox"
-    kind "ConsoleApp"
+    location "Source/Editor/Sandbox"
     language "C++"
     cppdialect "C++20"
     targetdir "Binaries"
     objdir "Intermediates"
 
+    filter { "platforms:x64" }
+        kind "WindowedApp"
+
     files 
     {
-        "Source/Runtime/Sandbox/**.h",
-        "Source/Runtime/Sandbox/**.cpp"
+        "Source/Editor/Sandbox/**.h",
+        "Source/Editor/Sandbox/**.cpp"
     }
 
     includedirs
     {
-        "Source/Runtime/Sandbox",
+        "Source/Editor/Sandbox",
         "Source/Runtime/Core",
-        "Source/ThirdParty/SDL3-3.4.22/include",
-        "C:/VulkanSDK/1.4.357.0/Include"
     }
 
     libdirs
@@ -86,19 +87,9 @@ project "Core"
     includedirs
     {
         "Source/Runtime/Core",
-        "Source/ThirdParty/SDL3-3.4.22/include",
-        "C:/VulkanSDK/1.4.357.0/Include"
     }
 
     libdirs
     {
         "Binaries",
-        "Source/ThirdParty/SDL3-3.4.22/lib/x64",
-        "C:/VulkanSDK/1.4.357.0/Lib"
-    }
-
-    links
-    {
-         "SDL3",
-         "volk"
     }
