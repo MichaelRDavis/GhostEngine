@@ -23,6 +23,8 @@ void CEngineLoop::Initialize()
 	GE_LOG(Warning, "WARNING!");
 	GE_LOG(Display, "Display");
 
+	GE_ASSERT(1 == 0);
+
 #if defined(GE_BUILD_DEBUG) || defined(GE_BUILD_DEVELOPMENT)
 	FWindowDefinition definition;
 	definition.title = "Sandbox";

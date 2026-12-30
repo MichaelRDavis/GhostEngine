@@ -15,6 +15,7 @@
 #include "Platform/GenericInterface/IPlatform.h"
 
 #include "Core/Logging/Log.h"
+#include "Core/Logging/Assertions.h"
 #include "Core/ObjectModel/Object.h"
 
 #include "Engine/EngineLoop/EngineLoop.h"
