@@ -12,6 +12,8 @@ public:
 
 	static void MakeWindow(const FWindowDefinition& definition);
 	
+	static void ConsoleWriteLine(const char* message);
+
 	GE_FORCEINLINE static IApplication* GetApplication()
 	{
 		return g_application;

@@ -12,4 +12,9 @@ void IPlatform::MakeWindow(const FWindowDefinition& definition)
 {
 
 }
+
+void IPlatform::ConsoleWriteLine(const char* message)
+{
+	printf("%s", message);
+}
 #endif

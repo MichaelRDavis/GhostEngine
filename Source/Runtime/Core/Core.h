@@ -2,6 +2,7 @@
 
 #include "Platform/PlatformDefines.h"
 #include "Platform/PlatformIncludes.h"
+#include "Platform/STDIncludes.h"
 
 #ifdef GE_EXPORT_CORE
 	#define CORE_API GE_DLL_EXPORT
@@ -13,6 +14,7 @@
 #include "Platform/GenericInterface/IApplication.h"
 #include "Platform/GenericInterface/IPlatform.h"
 
+#include "Core/Logging/Log.h"
 #include "Core/ObjectModel/Object.h"
 
 #include "Engine/EngineLoop/EngineLoop.h"
