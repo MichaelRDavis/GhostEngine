@@ -1,0 +1,22 @@
+#pragma once
+
+#include "Core.h"
+
+struct FWindowDefinition;
+class IApplication;
+
+class IPlatform
+{
+public:
+	static void Initialize();
+
+	static void MakeWindow(const FWindowDefinition& definition);
+	
+	GE_FORCEINLINE static IApplication* GetApplication()
+	{
+		return g_application;
+	}
+
+private:
+	static IApplication* g_application;
+};
