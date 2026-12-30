@@ -2,6 +2,8 @@
 
 #include "Core.h"
 
+class IApplication;
+
 struct FWindowDefinition
 {
 	const char* title;
@@ -14,9 +16,14 @@ struct FWindowDefinition
 class IWindow
 {
 public:
-	IWindow() {}
+	IWindow(IApplication* owningApplication) {}
 	virtual ~IWindow() {}
 
 	virtual void Initialize(const FWindowDefinition& definition) {}
 	virtual void Destroy() {}
+
+	GE_FORCEINLINE virtual void* GetHandle() const
+	{
+		return nullptr;
+	}
 };

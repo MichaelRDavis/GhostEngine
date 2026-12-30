@@ -8,6 +8,16 @@ void IPlatform::Initialize()
 	
 }
 
+void IPlatform::Run()
+{
+
+}
+
+void IPlatform::Destroy()
+{
+
+}
+
 void IPlatform::MakeWindow(const FWindowDefinition& definition)
 {
 

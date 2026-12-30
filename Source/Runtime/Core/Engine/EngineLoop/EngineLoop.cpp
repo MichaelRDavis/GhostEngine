@@ -13,7 +13,6 @@ CEngineLoop::~CEngineLoop()
 void CEngineLoop::Initialize()
 {	
 	CLog::Initialize();
-
 	IPlatform::Initialize();
 
 	IPlatform::ConsoleWriteLine("Hello, GhostEngine!\n");
@@ -23,7 +22,7 @@ void CEngineLoop::Initialize()
 	GE_LOG(Warning, "WARNING!");
 	GE_LOG(Display, "Display");
 
-	GE_ASSERT(1 == 0);
+	//GE_ASSERT(1 == 0);
 
 #if defined(GE_BUILD_DEBUG) || defined(GE_BUILD_DEVELOPMENT)
 	FWindowDefinition definition;
@@ -42,7 +41,7 @@ void CEngineLoop::Run()
 {
 	while (m_isEngineRunning)
 	{
-		
+		IPlatform::Run();
 	}
 }
 
@@ -50,5 +49,6 @@ void CEngineLoop::Exit()
 {
 	m_isEngineRunning = false;
 
+	IPlatform::Destroy();
 	CLog::Destroy();
 }

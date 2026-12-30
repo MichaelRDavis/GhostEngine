@@ -10,8 +10,12 @@ class IPlatform
 public:
 	static void Initialize();
 
+	static void Run();
+
+	static void Destroy();
+
 	static void MakeWindow(const FWindowDefinition& definition);
-	
+
 	static void ConsoleWriteLine(const char* message);
 
 	GE_FORCEINLINE static IApplication* GetApplication()
