@@ -44,4 +44,9 @@ void IPlatform::ConsoleWriteLine(const char* message)
 		WriteConsoleA(outputHandle, message, strlen(message), &bytesWritten, nullptr);
 	}
 }
+
+void IPlatform::Sleep(uint64 milliseconds)
+{
+	::Sleep(milliseconds);
+}
 #endif

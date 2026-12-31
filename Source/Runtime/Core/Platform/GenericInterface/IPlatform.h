@@ -18,6 +18,8 @@ public:
 
 	static void ConsoleWriteLine(const char* message);
 
+	static void Sleep(uint64 milliseconds);
+
 	GE_FORCEINLINE static IApplication* GetApplication()
 	{
 		return g_application;

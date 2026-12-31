@@ -14,6 +14,7 @@ void CEngineLoop::Initialize()
 {	
 	CLog::Initialize();
 	IPlatform::Initialize();
+	ITimer::StartTimer();
 
 	IPlatform::ConsoleWriteLine("Hello, GhostEngine!\n");
 
@@ -39,6 +40,8 @@ void CEngineLoop::Initialize()
 
 void CEngineLoop::Run()
 {
+	float64 deltaTime = ITimer::GetDeltaTime();
+
 	while (m_isEngineRunning)
 	{
 		IPlatform::Run();

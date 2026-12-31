@@ -13,6 +13,7 @@
 #include "Platform/GenericInterface/IWindow.h"
 #include "Platform/GenericInterface/IApplication.h"
 #include "Platform/GenericInterface/IPlatform.h"
+#include "Platform/GenericInterface/ITimer.h"
 
 #include "Core/Logging/Log.h"
 #include "Core/Logging/Assertions.h"
