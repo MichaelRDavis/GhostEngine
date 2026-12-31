@@ -11,11 +11,6 @@ static const char* verbosityStrings[7] =
 	"VeryVerbose: "
 };
 
-static uint8 verbosityColors[7] =
-{
-	64, 4, 6, 8, 8, 8, 8
-};
-
 void CLog::Initialize()
 {
 
@@ -75,11 +70,18 @@ void CLog::LogMessage(ELogVerbosity verbosity, const char* message, ...)
 void CLog::LogMessageToConsole(ELogVerbosity verbosity, const char* message)
 {
 #ifdef GE_PLATFORM_WINDOWS
+	uint8 verbosityColors[7] =
+	{
+		64, 4, 6, 8, 8, 8, 8
+	};
+
 	HANDLE outputHandle = GetStdHandle(STD_OUTPUT_HANDLE);
 	if (outputHandle != nullptr && outputHandle != INVALID_HANDLE_VALUE)
 	{
 		SetConsoleTextAttribute(outputHandle, verbosityColors[verbosity]);
 	}
+#elif GE_PLATFORM_LINUX
+	
 #endif
 
 	IPlatform::ConsoleWriteLine(message);
