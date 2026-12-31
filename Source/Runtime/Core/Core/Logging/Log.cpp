@@ -79,12 +79,18 @@ void CLog::LogMessageToConsole(ELogVerbosity verbosity, const char* message)
 	if (outputHandle != nullptr && outputHandle != INVALID_HANDLE_VALUE)
 	{
 		SetConsoleTextAttribute(outputHandle, verbosityColors[verbosity]);
+
+		DWORD bytesWritten = 0;
+		WriteConsoleA(outputHandle, message, strlen(message), &bytesWritten, nullptr);
 	}
 #elif GE_PLATFORM_LINUX
-	
-#endif
+	const char* verbosityColors[7] = 
+	{
+		"0;41", "1;31", "1;33", "1;30", "1;30", "1;30", "1;30"
+	};
 
-	IPlatform::ConsoleWriteLine(message);
+	printf("\033[%sm%s]\033[0m", verbosityColors[verbosity], message);
+#endif
 }
 
 void CLog::LogMessageToIDE(const char* message)
