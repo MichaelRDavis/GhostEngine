@@ -11,6 +11,11 @@ static const char* verbosityStrings[7] =
 	"VeryVerbose: "
 };
 
+static uint8 verbosityColors[7] =
+{
+	64, 4, 6, 8, 8, 8, 8
+};
+
 void CLog::Initialize()
 {
 
@@ -41,18 +46,22 @@ void CLog::LogMessage(ELogVerbosity verbosity, const char* message, ...)
 	switch (verbosity)
 	{
 	case Fatal:
-		IPlatform::ConsoleWriteLine(messageBuffer);
+		LogMessageToConsole(verbosity, messageBuffer);
 		break;
 	case Error:
-		IPlatform::ConsoleWriteLine(messageBuffer);
+		LogMessageToConsole(verbosity, messageBuffer);
+		LogMessageToIDE(messageBuffer);
 		break;
 	case Warning:
-		IPlatform::ConsoleWriteLine(messageBuffer);
+		LogMessageToConsole(verbosity, messageBuffer);
+		LogMessageToIDE(messageBuffer);
 		break;
 	case Display:
-		IPlatform::ConsoleWriteLine(messageBuffer);
+		LogMessageToConsole(verbosity, messageBuffer);
+		LogMessageToIDE(messageBuffer);
 		break;
 	case Log:
+		LogMessageToIDE(messageBuffer);
 		break;
 	case Verbose:
 		break;
@@ -61,4 +70,24 @@ void CLog::LogMessage(ELogVerbosity verbosity, const char* message, ...)
 	default:
 		break;
 	}
+}
+
+void CLog::LogMessageToConsole(ELogVerbosity verbosity, const char* message)
+{
+#ifdef GE_PLATFORM_WINDOWS
+	HANDLE outputHandle = GetStdHandle(STD_OUTPUT_HANDLE);
+	if (outputHandle != nullptr && outputHandle != INVALID_HANDLE_VALUE)
+	{
+		SetConsoleTextAttribute(outputHandle, verbosityColors[verbosity]);
+	}
+#endif
+
+	IPlatform::ConsoleWriteLine(message);
+}
+
+void CLog::LogMessageToIDE(const char* message)
+{
+#ifdef GE_COMPILER_MSVC
+	OutputDebugStringA(message);
+#endif
 }

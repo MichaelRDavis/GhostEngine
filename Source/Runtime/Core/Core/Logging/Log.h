@@ -21,6 +21,11 @@ public:
 	static void Destroy();
 
 	static void LogMessage(ELogVerbosity verbosity, const char* message, ...);
+
+private:
+	static void LogMessageToConsole(ELogVerbosity verbosity, const char* message);
+
+	static void LogMessageToIDE(const char* message);
 };
 
 #ifdef GE_COMPILER_MSVC
