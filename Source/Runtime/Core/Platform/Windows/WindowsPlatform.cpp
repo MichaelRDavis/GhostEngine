@@ -1,8 +1,7 @@
 #include "Platform/GenericInterface/IPlatform.h"
-
-#ifdef GE_PLATFORM_WINDOWS
 #include "WindowsApplication.h"
 
+#ifdef GE_PLATFORM_WINDOWS
 IApplication* IPlatform::g_application = nullptr;
 
 void IPlatform::Initialize()

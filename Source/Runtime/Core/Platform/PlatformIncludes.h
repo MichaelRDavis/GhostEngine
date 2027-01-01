@@ -2,6 +2,8 @@
 
 #ifdef GE_PLATFORM_WINDOWS
 	#include <windows.h>
+#elif GE_PLATFORM_MACOS
+	
 #elif GE_PLATFORM_LINUX
 	#include <xcb/xcb.h>
 	#include <x11/keysym.h>
